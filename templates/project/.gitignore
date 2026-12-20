@@ -1,0 +1,25 @@
+# Data and run outputs live outside the repo (see docs/data.md)
+work/
+data/
+*.nii
+*.nii.gz
+*.npz
+*.npy
+*.stl
+*.3dm
+*.3dmbak
+*.rhl
+*.zip
+*.sto
+*.mot
+*.vtp
+*.osim
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
