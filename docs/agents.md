@@ -1,0 +1,52 @@
+# Agents and subagents
+
+How Claude works in the lab: one **lead agent** that you talk to, and **subagents** it sends off for focused jobs.
+
+## The idea
+
+A lab has a PI (you), a lab manager who keeps everything moving, and specialists. With Claude:
+
+| Role | Who | Does |
+| :-- | :-- | :-- |
+| **PI** | Daniel | Asks the questions, decides what's next, judges results |
+| **Lead agent** | the Claude conversation, with the `lab` skill | Plans, runs the session, talks with you, keeps tracker and repo up to date, sends work to subagents and checks what comes back |
+| **Subagents** | fresh Claude workers, started by the lead | One focused job each, in their own clean context; they report back and end |
+
+A subagent starts **cold**: it knows only what the lead tells it. That's its strength (it isn't biased by the conversation, it can work in parallel, it keeps the lead's context clean) and its cost (it re-reads files, takes time and usage). Use subagents when a job is **independent**, **parallel**, or needs **fresh eyes**. Do everything else in the lead conversation.
+
+## The five subagents
+
+Defined in [`../.claude/agents`](../.claude/agents) so Claude Code finds them automatically; the `lab` skill describes the same roles for the Claude app.
+
+| Agent | Job | Typical request |
+| :-- | :-- | :-- |
+| **scout** | Literature and data: finds sources, checks citations, notes licences | "Find measured hip forces during stumbling and their directions" |
+| **runner** | Sets up, runs and logs simulations; never changes the method silently | "Run the final settings at 1.0 mm on the left femur, seeds 1 and 2" |
+| **checker** | Independent review: recomputes numbers, compares with ceilings and noise, hunts for mistakes | "Check the held-out claim against the run folders" |
+| **illustrator** | Figures and diagrams from real data, consistent style | "Draw the loads diagram from loads_activities.json" |
+| **archivist** | Git commits, run registry, tracker, file map, folder hygiene | "Close the session: commit, push, update the tracker" |
+
+## How a session uses them
+
+```
+You: "lab 04: does 1.0 mm fix the thick struts?"
+ Lead  ── reads CLAUDE.md, tracker, last commits; proposes the plan
+ Lead  ── runner: two 1.0 mm runs (seeds 1, 2)        ┐ in parallel
+ Lead  ── scout: what strut sizes do CT studies report? ┘
+ Lead  ── checker: scores vs ceilings and seed noise (fresh eyes)
+ Lead  ── illustrator: before/after figure
+ Lead  ── archivist: registry, tracker, commit, push
+You get: the answer, the figure, what changed, the next step.
+```
+
+## How to ask for it
+
+- **Claude app:** start with *lab* ("lab 04: …"). For parallel work say "use subagents for …"; for a check say "have a fresh agent verify …".
+- **Claude Code on the laptop:** open the project folder (`~/Desktop/GitHub/lab04-femur-scaffold`) and run `claude`. It reads `CLAUDE.md`; ask "use the runner agent to …", or let Claude pick an agent from its description.
+
+## Ground rules for every agent
+
+1. Plain files and git are the shared memory: the tracker, the run registry and the repo. Not the chat.
+2. A number in a report must come from a file someone can open.
+3. Ask before anything that can't be undone: deleting, overwriting runs, making a repo public, spending money.
+4. Report what was done, what was found, and what is still unsure.
