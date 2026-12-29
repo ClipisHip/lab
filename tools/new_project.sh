@@ -11,6 +11,7 @@ HUB=$(cd "$(dirname "$0")/.." && pwd)
 DEST="$HUB/../lab${NN}-${SHORT}"
 [ -e "$DEST" ] && { echo "$DEST already exists"; exit 1; }
 cp -R "$HUB/templates/project" "$DEST"
+mkdir -p "$DEST/.claude/agents" && cp "$HUB"/.claude/agents/*.md "$DEST/.claude/agents/"      # Claude Code only finds agents in the folder it is opened in
 cd "$DEST"
 for f in $(grep -rl "__NN__\|__TITLE__\|__SHORT__" .); do
   sed -i.bak -e "s/__NN__/${NN}/g" -e "s/__TITLE__/${TITLE}/g" -e "s/__SHORT__/${SHORT}/g" "$f" && rm "$f.bak"

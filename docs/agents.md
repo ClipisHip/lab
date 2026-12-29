@@ -16,7 +16,7 @@ A subagent starts **cold**: it knows only what the lead tells it. That's its str
 
 ## The five subagents
 
-Defined in [`../.claude/agents`](../.claude/agents) so Claude Code finds them automatically; the `lab` skill describes the same roles for the Claude app.
+Defined in [`../.claude/agents`](../.claude/agents) and copied into every project repo, because Claude Code only finds the agents of the folder it is opened in. `tools/new_project.sh` makes the copy. After changing an agent here, run `tools/sync_agents.sh`. The `lab` skill describes the same roles for the Claude app.
 
 | Agent | Job | Typical request |
 | :-- | :-- | :-- |
