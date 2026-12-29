@@ -12,6 +12,7 @@ This repo is the hub: the index of projects, how the lab works, and the template
 | LAB_02 | **Screws, Nuts & Springs**: paste-in components for screws, clearance and tapped holes, captive nuts and compression springs with their load limits | Sep 2026 | Published | [grasshopper-toolkit · screws-nuts-springs](https://github.com/ClipisHip/grasshopper-toolkit/tree/main/01-geometry/screws-nuts-springs) |
 | LAB_03 | **Quad Mesh from Curve Chains**: a quads-only mesh from a network of edge curves | Mar 2026 | Published | [grasshopper-toolkit · retopology](https://github.com/ClipisHip/grasshopper-toolkit/blob/main/01-geometry/retopology/MeshFromChains.cs) |
 | LAB_04 | **Bone-inspired femur scaffold**: a bone-remodelling simulation of the upper femur, validated against real CT, for 3D-printed scaffolds | Dec 2026 | In progress | `lab04-femur-scaffold` (private until its first write-up) |
+| LAB_05 | **Load-Driven Design**: from a shape, its loads, its supports and a manufacturing process to a printable structure whose struts follow the forces | Dec 2026 | In progress | `lab05-load-driven-design` (private until its first write-up) |
 
 ## How the lab works
 
