@@ -14,13 +14,14 @@ A lab has a PI (you), a lab manager who keeps everything moving, and specialists
 
 A subagent starts **cold**: it knows only what the lead tells it. That's its strength (it isn't biased by the conversation, it can work in parallel, it keeps the lead's context clean) and its cost (it re-reads files, takes time and usage). Use subagents when a job is **independent**, **parallel**, or needs **fresh eyes**. Do everything else in the lead conversation.
 
-## The six agents
+## The seven agents
 
 Defined in [`../.claude/agents`](../.claude/agents) and copied into every project repo, because Claude Code only finds the agents of the folder it is opened in. `tools/new_project.sh` makes the copy. After changing an agent here, run `tools/sync_agents.sh`: it renews the copies in the projects and in your own Claude folder, where every session on this computer finds them. The `lab` skill describes the same roles for the Claude app.
 
 | Agent | Job | Typical request |
 | :-- | :-- | :-- |
 | **scout** | Literature and data: finds sources, checks citations, notes licences | "Find measured hip forces during stumbling and their directions" |
+| **buyer** | Parts, materials and budget: turns a plan into a bill of materials with CAD prices and shop links; never buys anything | "Make the BOM for step 1 of the leaf" |
 | **runner** | Sets up, runs and logs simulations; never changes the method silently | "Run the final settings at 1.0 mm on the left femur, seeds 1 and 2" |
 | **checker** | Independent review: recomputes numbers, compares with ceilings and noise, hunts for mistakes | "Check the held-out claim against the run folders" |
 | **illustrator** | Figures and diagrams from real data, consistent style | "Draw the loads diagram from loads_activities.json" |
@@ -50,7 +51,7 @@ You get: the answer, the figure, what changed, the next step.
 The **partner** is different from the others: you talk to it yourself, in a conversation of its own, and it stops at an *idea card* or an agreed *plan*. It has no tools to run or write anything, so a discussion can't turn into a night of calculations. To carry out a plan, paste it into another session. It also suggests which of the other agents would help next, with a request ready to paste.
 
 - **Terminal:** in a lab folder, `claude --agent partner`.
-- **Claude desktop app, Code tab:** start a new local session, type `@` before the first message and pick *partner*. The app only offers agents that are in your own folder `~/.claude/agents`; `tools/sync_agents.sh` copies all six there.
+- **Claude desktop app, Code tab:** start a new local session, type `@` before the first message and pick *partner*. The app only offers agents that are in your own folder `~/.claude/agents`; `tools/sync_agents.sh` copies all seven there.
 
 ## Ground rules for every agent
 

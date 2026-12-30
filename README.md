@@ -38,7 +38,7 @@ This copies [templates/project](templates/project) into a new folder `lab05-shor
 | :-- | :-- |
 | [WORKFLOW.md](WORKFLOW.md) | Conventions: names, folders, git, runs, sessions, releases |
 | [CLAUDE.md](CLAUDE.md) | What Claude reads first in any lab session |
-| [.claude/agents](.claude/agents) | The agents: partner (discusses and plans, never calculates), scout, runner, checker, illustrator, archivist |
+| [.claude/agents](.claude/agents) | The agents: partner (discusses and plans, never calculates), scout, buyer, runner, checker, illustrator, archivist |
 | [templates](templates) | Project skeleton and experiment note |
 | [.github](.github) | Issue and pull-request templates |
 | [docs](docs) | Agent workflow, the PDF guide |
