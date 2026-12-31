@@ -53,6 +53,12 @@ The **partner** is different from the others: you talk to it yourself, in a conv
 - **Terminal:** in a lab folder, `claude --agent partner`.
 - **Claude desktop app, Code tab:** start a new local session, type `@` before the first message and pick *partner*. The app only offers agents that are in your own folder `~/.claude/agents`; `tools/sync_agents.sh` copies all seven there.
 
+## Chat titles
+
+A chat that belongs to an agent gets its name in front: `Partner-Lab-Website template ideas`. It counts when you pick the agent with `@` (or `claude --agent partner`), or when the first message is addressed to one: "Scout: …", "Use the archivist agent …". The name appears at your second message, or when an agent working in the background reports back. Rename a chat after that and your title stays.
+
+[`../tools/title_hook.py`](../tools/title_hook.py) does this; `tools/sync_agents.sh` installs it in `~/.claude/settings.json`. To stop it, delete the `UserPromptSubmit` entry there and the last block of `sync_agents.sh`.
+
 ## Ground rules for every agent
 
 1. Plain files and git are the shared memory: the tracker, the run registry and the repo. Not the chat.
